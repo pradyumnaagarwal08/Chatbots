@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.pyc
+data/sample.pdf
+test_extract.py
