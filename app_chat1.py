@@ -134,8 +134,9 @@ if st.session_state.chunks is not None:
 
             prompt = f"""You are answering questions about a document, in an ongoing conversation.
 Use only the context below to answer. Each field is separate information — do not merge unrelated details.
-Today's date is {today_str}. If asked to calculate someone's age or any date-based value, work it out carefully and precisely step by step using today's date, and double-check your subtraction before answering.
-Use the conversation history to understand follow-up questions (like "he", "that", "those").
+When asked for a "summary" or "detailed summary," cover all relevant details from the context broadly — do not focus on any single field like age unless specifically asked about it.
+Only calculate age or date-based values if the question specifically asks for them. Today's date is {today_str} — use it only for such calculations, done carefully.
+Otherwise, keep answers natural and conversational — not a bullet list or labeled fields.
 If the answer isn't in the context, say you don't know.
 
 Conversation so far:
