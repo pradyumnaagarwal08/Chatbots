@@ -1,42 +1,42 @@
-# 📄 Briefly — Smarter document search, powered by AI
+# 📄 Briefly & DocChat — PDF Q&A chatbots powered by AI
 
-Briefly is a RAG (Retrieval-Augmented Generation) chatbot that lets you upload any PDF and ask questions about it — answered using only the document's actual content, not guesses.
+Two RAG (Retrieval-Augmented Generation) chatbots that let you upload a PDF and get answers grounded in the document's actual content.
 
-🔗 **Live demo:** [Add your Streamlit app link here]
+- **Briefly** — quick, single-turn Q&A
+- **DocChat** — conversational version with memory, so follow-ups work naturally
+
+🔗 **Briefly:** https://askbriefly.streamlit.app/
+🔗 **DocChat:** https://docchat-ai1.streamlit.app/
 
 ## How it works
 
-1. **Extract** — pulls text from the uploaded PDF (`pdfplumber`)
-2. **Chunk** — splits the text into overlapping sections for better context handling
-3. **Embed** — converts each chunk into a vector using `sentence-transformers`, capturing meaning, not just keywords
-4. **Retrieve** — finds the top-k most relevant chunks for a given question using cosine similarity
-5. **Generate** — sends the question + retrieved chunks to an LLM (Google Gemini) to produce a grounded, accurate answer
+Upload PDF → extract text (`pdfplumber`) → chunk it → embed with `sentence-transformers` → retrieve top-k relevant chunks (cosine similarity) → generate a grounded answer with Google Gemini.
 
 ## Tech stack
 
-- **Frontend/UI:** Streamlit
-- **PDF extraction:** pdfplumber
-- **Embeddings:** sentence-transformers (`all-MiniLM-L6-v2`)
-- **LLM:** Google Gemini API
-- **Retrieval:** Manual cosine similarity, top-k chunk retrieval
+Streamlit · pdfplumber · sentence-transformers (`all-MiniLM-L6-v2`) · Google Gemini API
 
-## Two versions in this repo
+## Files
 
-- `app_gemini.py` — cloud-powered version (Gemini API), fast and deployable — **this is the live version**
-- `app.py` — fully local/offline version using Ollama (LLaMA2), free but slower — built first to understand the pipeline from first principles before using any framework or paid API
+| File | Description |
+|---|---|
+| `app.py` | Local/offline version (Ollama) — built first to learn the pipeline from scratch, no API cost |
+| `app_gemini.py` | Cloud version (Gemini) — **deployed as Briefly** |
+| `app_chat1.py` | Refined conversational version with custom HTML chat bubbles — **deployed as DocChat** |
 
-## Key engineering decisions
+## Key decisions
 
-- **Top-k retrieval (not just top-1)** — improves accuracy on longer, multi-chunk documents
-- **Prompt engineering for grounding** — explicitly instructs the model to only use provided context and admit when it doesn't know something, reducing hallucination
-- **Temperature tuning** — lowered for more consistent, factual answers over creative variance
-- **Local-first development** — built and validated the full pipeline for free using local models before introducing any paid API, understanding every step rather than relying on a framework
+- **Top-k retrieval** instead of single-chunk, for better accuracy on longer documents
+- **Grounded prompting** — model only answers from provided context, says "I don't know" otherwise
+- **Session-based memory** (DocChat) for multi-turn conversation
+- **Date-aware prompting** — fixes LLMs' unreliable date/age math by passing today's date explicitly
+- **Built local-first** (free, Ollama) before adding a paid-tier cloud API, to understand the full pipeline
 
-## What I'd improve next
+## Next improvements
 
-- True whole-document summarization via map-reduce summarization (currently top-k retrieval works well for Q&A but not exhaustive full-document summaries)
-- Dedicated table extraction for documents with heavy tabular data
-- Support for scanned/image-based PDFs via OCR
+- Map-reduce summarization for full-document summaries
+- Better table extraction
+- OCR for scanned PDFs
 
 ---
-Built as a personal project to learn RAG and LLM application development end-to-end.
+Personal project to learn RAG and LLM application development end-to-end.
